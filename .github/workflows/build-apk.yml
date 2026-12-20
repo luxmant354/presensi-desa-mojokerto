@@ -1,0 +1,39 @@
+name: Build APK Presensi Desa Mojokerto
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Build APK Global Se-Mojokerto
+        run: gradle assembleDebug --no-daemon
+      - name: Rename APK menjadi PresensiDesa-Mojokerto.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk PresensiDesa-Mojokerto.apk
+      - name: Upload APK ke Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: PresensiDesa-Mojokerto-APK
+          path: PresensiDesa-Mojokerto.apk
+      - name: Terbitkan Link Download Langsung (GitHub Releases)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-mojokerto
+          name: Presensi Desa Mojokerto v1.0.0 (APK Global)
+          files: PresensiDesa-Mojokerto.apk
+        continue-on-error: true

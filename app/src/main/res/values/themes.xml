@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.PresensiDesa" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#047857</item>
+        <item name="colorPrimaryDark">#065F46</item>
+        <item name="colorAccent">#10B981</item>
+        <item name="android:statusBarColor">#065F46</item>
+    </style>
+</resources>
